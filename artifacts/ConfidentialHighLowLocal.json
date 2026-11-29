@@ -1,0 +1,365 @@
+{
+  "contractName": "ConfidentialHighLowLocal",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "BadCommitment",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadPhase",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadRank",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CannotPlaySelf",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "GameNotFound",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotPlayer",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RevealClosed",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "gameId",
+          "type": "uint256"
+        }
+      ],
+      "name": "Cancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "gameId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "playerA",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "commitmentA",
+          "type": "bytes32"
+        }
+      ],
+      "name": "GameCreated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "gameId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "playerB",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "commitmentB",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "revealDeadline",
+          "type": "uint256"
+        }
+      ],
+      "name": "GameJoined",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "gameId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "player",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "rank",
+          "type": "uint8"
+        }
+      ],
+      "name": "Revealed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "gameId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "winner",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "rankA",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "rankB",
+          "type": "uint8"
+        }
+      ],
+      "name": "Settled",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "REVEAL_WINDOW",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "player",
+          "type": "address"
+        },
+        {
+          "internalType": "uint8",
+          "name": "rank",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "salt",
+          "type": "bytes32"
+        }
+      ],
+      "name": "commitmentFor",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "commitment",
+          "type": "bytes32"
+        }
+      ],
+      "name": "createGame",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "gameId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "games",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "playerA",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "playerB",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "commitmentA",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "commitmentB",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint8",
+          "name": "rankA",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint8",
+          "name": "rankB",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bool",
+          "name": "revealedA",
+          "type": "bool"
+        },
+        {
+          "internalType": "bool",
+          "name": "revealedB",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "revealDeadline",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "winner",
+          "type": "address"
+        },
+        {
+          "internalType": "enum ConfidentialHighLowLocal.Phase",
+          "name": "phase",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "gameId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "commitment",
+          "type": "bytes32"
+        }
+      ],
+      "name": "joinGame",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nextGameId",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "gameId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint8",
+          "name": "rank",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "salt",
+          "type": "bytes32"
+        }
+      ],
+      "name": "reveal",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "gameId",
+          "type": "uint256"
+        }
+      ],
+      "name": "settleTimeout",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x608060405260015f553480156012575f5ffd5b50610c0d806100205f395ff3fe608060405234801561000f575f5ffd5b5060043610610085575f3560e01c8063a29d36b411610058578063a29d36b41461016d578063ac95267114610180578063ae70a57514610193578063b135bbb0146101a6575f5ffd5b8063117a5b901461008957806317e931cf1461012e578063457391e5146101455780639a42f3aa14610158575b5f5ffd5b61010e610097366004610a37565b600160208190525f918252604090912080549181015460028201546003830154600484015460058501546006909501546001600160a01b0396871696948516959394929360ff80841694610100850482169462010000810483169463010000009091048316939291811691600160a01b909104168b565b6040516101259b9a99989796959493929190610a82565b60405180910390f35b610137610e1081565b604051908152602001610125565b610137610153366004610a37565b6101ae565b61016b610166366004610b09565b61036a565b005b61016b61017b366004610a37565b610565565b61016b61018e366004610b3c565b61074d565b6101376101a1366004610b5c565b610866565b6101375f5481565b5f816101cd5760405163c38b437f60e01b815260040160405180910390fd5b5f805490806101db83610ba6565b9091555060408051610160810182523381525f6020808301828152838501888152606085018481526080860185815260a0870186815260c0880187815260e08901888152610100808b018a81526101208c018b81526101408d018c81528f8d5260019b8c90529d909b208c5181546001600160a01b039182166001600160a01b03199182161783559a519b820180549c82169c8c169c909c17909b559751600289015595516003808901919091559451600488018054955194519351151563010000000263ff0000001994151562010000029490941663ffff00001960ff96871690940261ffff199097169590921694909417949094171692909217919091179055905160058301559351600682018054919094169281168317845595519697509395939491926001600160a81b03199092161790600160a01b90849081111561032757610327610a4e565b02179055505060405183815233915082907f3f0164df801ab6ce891e61b3f88fac307c68643f4ff603cc204d883c2d903b699060200160405180910390a3919050565b5f610374846108f3565b905060016006820154600160a01b900460ff16600381111561039857610398610a4e565b146103b65760405163301c306b60e01b815260040160405180910390fd5b80600501544211156103db57604051636c4b02a360e11b815260040160405180910390fd5b60018360ff1610806103f05750600d8360ff16115b1561040e5760405163495dcbf360e11b815260040160405180910390fd5b80546001600160a01b0316330361046a57806002015461042f338585610866565b1461044d5760405163c38b437f60e01b815260040160405180910390fd5b60048101805462ff00ff191660ff851617620100001790556104f1565b60018101546001600160a01b031633036104d857806003015461048e338585610866565b146104ac5760405163c38b437f60e01b815260040160405180910390fd5b60048101805463ff0000001960ff8616610100021663ff00ff00199091161763010000001790556104f1565b6040516329c5f7f360e21b815260040160405180910390fd5b60405160ff84168152339085907fc98953cfdaf1355ff1a9db2d4975230864cb314b479eb1b02301c652349121639060200160405180910390a3600481015462010000900460ff168015610550575060048101546301000000900460ff165b1561055f5761055f848261092d565b50505050565b5f61056f826108f3565b905060016006820154600160a01b900460ff16600381111561059357610593610a4e565b146105b15760405163301c306b60e01b815260040160405180910390fd5b806005015442116105d55760405163301c306b60e01b815260040160405180910390fd5b600481015462010000900460ff1680156105fb575060048101546301000000900460ff16155b156106a15780546006820180546001600160a01b039092166001600160a01b03198316811782556002926001600160a81b03191617600160a01b835b021790555060068101546004820154604080516001600160a01b03909316835260ff80831660208501526101009092049091169082015282907f70612397a04d04e2b2597df5431559e1ca811323f1291e34ecee85c586409d049060600160405180910390a25050565b60048101546301000000900460ff1680156106c75750600481015462010000900460ff16155b1561070a5760018101546006820180546001600160a01b039092166001600160a01b03198316811782556002926001600160a81b03191617600160a01b83610637565b60068101805460ff60a01b1916600360a01b17905560405182907fc41d93b8bfbf9fd7cf5bfe271fd649ab6a6fec0ea101c23b82a2a28eca2533a9905f90a25050565b5f610757836108f3565b90505f6006820154600160a01b900460ff16600381111561077a5761077a610a4e565b146107985760405163301c306b60e01b815260040160405180910390fd5b80546001600160a01b031633036107c25760405163f1920c0d60e01b815260040160405180910390fd5b816107e05760405163c38b437f60e01b815260040160405180910390fd5b6001810180546001600160a01b0319163317905560038101829055610807610e1042610bbe565b6005820181905560068201805460ff60a01b1916600160a01b1790556040805184815260208101929092528051339286927fdd2ba9686df480794beb3f01fcd25150435bb234bf2c3ad1cd1b6bb47f9dceff92918290030190a3505050565b5f60018360ff16108061087c5750600d8360ff16115b1561089a5760405163495dcbf360e11b815260040160405180910390fd5b6040516bffffffffffffffffffffffff19606086901b1660208201526001600160f81b031960f885901b166034820152603581018390526055016040516020818303038152906040528051906020012090509392505050565b5f81815260016020526040902080546001600160a01b0316610928576040516309b3c62760e21b815260040160405180910390fd5b919050565b600481015460ff610100820481169116111561096b5780546006820180546001600160a01b0319166001600160a01b039092169190911790556109c0565b600481015460ff8082166101009092041611156109ad5760018101546006820180546001600160a01b0319166001600160a01b039092169190911790556109c0565b6006810180546001600160a01b03191690555b600681018054600160a11b60ff60a01b198216179091556004820154604080516001600160a01b03909316835260ff80831660208501526101009092049091169082015282907f70612397a04d04e2b2597df5431559e1ca811323f1291e34ecee85c586409d049060600160405180910390a25050565b5f60208284031215610a47575f5ffd5b5035919050565b634e487b7160e01b5f52602160045260245ffd5b60048110610a7e57634e487b7160e01b5f52602160045260245ffd5b9052565b6001600160a01b038c811682528b81166020830152604082018b9052606082018a905260ff8981166080840152881660a083015286151560c083015285151560e0830152610100820185905283166101208201526101608101610ae9610140830184610a62565b9c9b505050505050505050505050565b803560ff81168114610928575f5ffd5b5f5f5f60608486031215610b1b575f5ffd5b83359250610b2b60208501610af9565b929592945050506040919091013590565b5f5f60408385031215610b4d575f5ffd5b50508035926020909101359150565b5f5f5f60608486031215610b6e575f5ffd5b83356001600160a01b0381168114610b84575f5ffd5b9250610b2b60208501610af9565b634e487b7160e01b5f52601160045260245ffd5b5f60018201610bb757610bb7610b92565b5060010190565b80820180821115610bd157610bd1610b92565b9291505056fea26469706673582212202d77d6814122f3c433b73ad1a16d394a24526d2f1862deeb39d0abb13c486afe64736f6c63430008270033",
+  "compiler": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+  "source": "contracts/ConfidentialHighLowLocal.sol"
+}
